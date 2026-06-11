@@ -63,13 +63,6 @@ CREATE TABLE RolUsuario(
 );
 GO
 
-CREATE TABLE TipoProcesoPenal(
-    id_tipo_proceso_penal INT PRIMARY KEY IDENTITY(1,1),
-    nombre VARCHAR(100) NOT NULL UNIQUE,
-    activo BIT NOT NULL DEFAULT 1
-);
-GO
-
 CREATE TABLE EtapaProcesal(
     id_etapa_procesal INT PRIMARY KEY IDENTITY(1,1),
     nombre VARCHAR(100) NOT NULL UNIQUE,
@@ -678,9 +671,100 @@ FOREIGN KEY(id_tipo_mesa)
 REFERENCES TipoMesa(id_tipo_mesa);
 GO
 
+SELECT * FROM TipoMesa
+
+INSERT INTO TipoMesa(nombre, descripcion)
+VALUES
+('CAVIF', 'Delitos Familiares y Sexuales'),
+('Robo de Vehiculos', 'Robo de Vehiculos'),
+('Mixta', 'Varios');
+GO
+
+INSERT INTO Estatus(nombre)
+VALUES
+('En proceso'),
+('Archivado'),
+('Cancelado'),
+('Pendiente');
+GO
+
+INSERT INTO EtapaProcesal (nombre)
+VALUES
+('Investigación Complementaria'),
+('Etapa Intermedia'),
+('Etapa de Juicio Oral'),
+('Ejecución');
+
+INSERT INTO TipoAsunto (nombre)
+VALUES
+('Expediente'),
+('Carpeta de Investigacion'),
+('Causa Penal'),
+('Averiguacion Previa'),
+('Foraneo'),
+('Toca'),
+('Amparo');
+
+INSERT INTO TipoJuicio (nombre, descripcion)
+VALUES
+('Oral', 'Desahogo de pruebas'),
+('Tradicional', 'Manera escrita'),
+('Amparo', 'Ultima Instancia'),
+('Apelacion', 'En contra de resoluciones dentro del proceso penal'),
+('Incidental', 'Debido a incidentes'),
+('Toca', 'Apelacion');
+
+INSERT INTO RolPersona(nombre)
+VALUES
+('Demandado'),
+('Actor'),
+('Imputado'),
+('Victima'),
+('Testigo'),
+('Tercero'),
+('Otro');
+
+INSERT INTO RolUsuario(nombre)
+VALUES
+('Administrador'),
+('Abogado'),
+('Auxiliar'),
+('Secretario'),
+('Recepcionista');
+
+INSERT INTO RolAsuntoUsuario(nombre)
+VALUES
+('Responsable'),
+('Auxiliar'),
+('Consultor'),
+('Capturista');
+
+INSERT INTO Materia(nombre)
+VALUES
+('Civil'),
+('Familiar'),
+('Mercantil'),
+('Penal');
+
+INSERT INTO Grado(nombre)
+VALUES
+('Primero'),
+('Segundo'),
+('Tercero');
+
+INSERT INTO Grado(nombre)
+VALUES
+('En proceso'),
+('Archivado'),
+('Cancelado'),
+('Pendiente');
+
+
+
+
+
 
 -- INDICES
-
 
 CREATE INDEX IX_Asunto_Expediente
 ON Asunto(numero_expediente, anio_expediente);
